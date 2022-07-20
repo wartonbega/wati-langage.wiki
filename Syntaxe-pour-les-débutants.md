@@ -1,6 +1,6 @@
 
 # Fonctionnement, syntaxe & exemples
-Le wati est un langage de programmation orienté objet. [https://fr.wikipedia.org/wiki/Programmation_orientée_objet](Cf : La programmation orientée objet).
+Le wati est un langage de programmation orienté objet. [https://fr.wikipedia.org/wiki/Programmation_orientée_objet]().
 Dans la librairie standard, plusieurs types sont inclus, comme les listes, les flottants et les objets-strings.
 
 ## Syntaxe 

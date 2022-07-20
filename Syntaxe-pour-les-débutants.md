@@ -51,3 +51,36 @@ fin
 
 !cube(3)
 ```
+
+### Boucles _'pour'_
+Les boucles _pour_ se présentent comme ça :
+`pour [variable] allant de [borne1] a [borne2] fait ... fin`
+
+Exemple : 
+```wati
+pour i allant de 0 a 10 fait
+    !print(i, "\n")
+fin
+```
+
+### Boucle _'tant que'_
+Les boucles _tant que_ se présentent comme ça :
+`tant que [condition] fait ... fin`
+
+Exemple :
+```wati
+tant que 2 == 2 fait
+    !print("Les maths fonctionnent\n")
+fin
+```
+
+### Déclaration _'si'_
+On peut déclarer un _si_ comme ça :
+`si [condition] alors ... fin`
+
+Exemple :
+```wati
+si "hello" == "world" alors
+    !print("n'importe quoi!\n")
+fin
+```

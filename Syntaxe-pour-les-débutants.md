@@ -84,3 +84,22 @@ si "hello" == "world" alors
     !print("n'importe quoi!\n")
 fin
 ```
+
+## Exemple de code
+
+### Fibonacci
+```wati
+fonction fib (n) fait
+    a = 0;
+    b = 1;
+    tant que a < n fait
+        !print(a, " ")
+        c = b;
+        b = a + b;
+        a = c;
+    fin
+    !println("")
+fin
+```
+
+### 

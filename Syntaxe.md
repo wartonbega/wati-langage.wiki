@@ -22,6 +22,10 @@ fin
 
 Les classes seront abordées plus tard.
 
+On peut récupérer la taille d'un type avec la fonction `!taillede(<type>)` ou `!taillede("<type>")` qui renvoie un entier.
+
+On peut connaître le type d'une valeur avec la fonction `!typede(val)`, qui renvoie une chaine de caractère `<[_]chr>`.
+
 # Variables
 
 La syntaxe pour définir une variable est optionnellement une des suivantes : 
@@ -30,4 +34,30 @@ La syntaxe pour définir une variable est optionnellement une des suivantes :
 
 La première syntaxe est autorisée si la variable `nom` n'a pas encore été définie. La seconde syntaxe prend le type implicite de `valeur`.
 
+## Variables globales
+
+On peut définir des variables globales en rajoutant `__` devant le nom de la variable. Elle sera accessible n'importe ou.
+
+La taille de la valeur doit être de 8 octets, c'est à dire la taille d'un pointeur ou d'un entier.
+
+## Valeurs
+### Booléens
+
+On définit les booléens avec `Vrai` ou `Faux`.
+
+### Entiers
+
+On peut définir des entiers avec la syntaxe _classique_ : `12345...`, ou en hexadécimal : `0xAf0298b`.
+
+### Caractère
+
+On définit un caractère avec des guillemets simples, `' '`. La valeur `''` correspond au caractère nul.
+
+Exemple : `<chr> c = 'a';`
+
+### Chaine de caractère
+
+On peut définir une chaine de caractère de type `liste[chr]` avec des doubles guillemets : `"chaine de caractère"`.
+
+Exemple : `<[_]chr> s = "voici une chaine de caractère";`.
 

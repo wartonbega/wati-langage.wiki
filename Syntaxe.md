@@ -62,3 +62,87 @@ On peut définir une chaine de caractère de type `liste[chr]` avec des doubles 
 Exemple : `<[_]chr> s = "voici une chaine de caractère";`.
 
 On peut accéder à un élément dans une liste avec la syntaxe _entre crochets_ : `liste[index]`, avec `index` de type `ent`.
+
+# Classes
+
+On définit des classes avec la syntaxe suivante : 
+```
+classe [optionnel : <t1, t2, ...>] nom [optionnel : IT] contient
+    <type> attr1;
+    <type> attr2;
+    ...
+
+    methode <type> nom_methode (<*nom<t1, t2, ...>> soit, <type1> arg1, ...) fait
+        ...
+    fin
+    ...
+fin
+```
+Les méthodes prennent toujours en premier argument `soit`, qui représente l'objet manipulé, et qui doit être de type _pointeur vers objet_.
+
+Les classes ont un certain nombre de méthodes standards pour la création. Ici pour une classe de nom `toto` :
+- `<*toto> constructeur (<*toto> soit, args...)`
+
+    _Permet d'initialiser l'objet. Dans cette méthode, `soit` est initialement nul et doit être donc alloué dans la méthode._
+
+
+## Spécification de type
+
+Dans le premier exemple, la première option permet de définir des noms de types qui seront remplacés lorsque la classe sera crée. Par exemple si on crée une classe prenant en argument de type `t1`, et `t2`, lorsqu'on appellera la classe, on précisera les types qui seront utilisés lors de la compilation de la classe : 
+```
+classe <t1, t2> exemple contient
+    <t1> a;
+    <t2> b;
+    methode <*exemple<t1, t2>> constructeur (<*exemple<t1, t2>> soit, <t1> a, <t2> b) fait
+        soit = <*exemple<t1, t2>>!mallom(!taillede(<exemple<t1, t2>>));
+        soit.a = a;
+        soit.b = b;
+        renvoie soit;
+    fin
+fin
+
+toto = <ent, chr>exemple(1, 'A');
+// toto est donc de type *exemple<ent, chr>, et ses attributs sont : a (ent) et b(chr).
+```
+
+## Itérateurs
+
+Dans le premier exemple, l'option `IT` permet de spécifier que la classe peut être considérée comme un opérateur. C'est à dire qu'elle peut être utilisée dans une boucle `pour _ dans iterateur fait ... fin`.
+
+Un itérateur doit posséder (outre les méthodes standards des classes) trois méthodes : 
+- `<rien> debut(<*classe> soit)` : initialise l'itérateur. Est appelé au début de la boucle.
+- `<type> suivant(<*classe> soit)` : permet d'avoir l'élément suivant pour l'itérateur. Est appelé à chaque itération.
+- `<bool> fin(<*classe> soit)` : permet de savoir si l'itération est terminée. Est appelé à chaque fin d'itération.
+
+On peut donc définir une classe `plage(<ent> a, <ent> b)` qui permet d'obtenir un itérateur qui donne un interval $⟦a, b⟧$ :
+```
+classe plage IT contient 
+    <ent> depart;
+    <ent> arrivee;
+    <ent> courant;
+
+    methode <*plage> constructeur (<*plage> soit, <ent> dep, <ent> arr) fait 
+        soit = <*plage>!mallom(!taillede(<plage>));
+        soit.depart = dep;
+        soit.arrivee = arr;
+        soit.courant = dep;
+        renvoie soit;
+    fin
+
+    methode <rien> debut (<*plage> soit) fait 
+        soit.courant = soit.depart;
+    fin
+
+    methode <bool> fin (<*plage> soit) fait
+        renvoie soit.courant == soit.arrivee; 
+    fin
+
+    methode <ent> suivant (<*plage> soit) fait 
+        c = soit.courant;
+        soit.courant = soit.courant + 1;
+        renvoie c;
+    fin
+fin
+```
+
+C'est la définition (légèrement simplifiée pour l'exemple) de la classe `plage` dans la bibliothèque standard.

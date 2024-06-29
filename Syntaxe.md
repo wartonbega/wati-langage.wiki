@@ -63,6 +63,63 @@ Exemple : `<[_]chr> s = "voici une chaine de caractère";`.
 
 On peut accéder à un élément dans une liste avec la syntaxe _entre crochets_ : `liste[index]`, avec `index` de type `ent`.
 
+## Actions : 
+
+Pour une variable, on peut la déréférencer, c'est à dire récupérer le pointeur qui pointe à son emplacement de la mémoire.
+Exemple : 
+```
+<ent> a = 12;
+<*ent> b = &a; // b pointe donc vers a
+```
+
+Pour un pointeur, on peut récupérer ce qui se trouve à l'adresse du pointeur avec `*ptr`.
+Exemple : 
+```
+<ent> a = 12;
+<*ent> b = &a;
+<ent> c = *b; // c = 12
+```
+
+On peut assigner une valeur à l'adresse d'un pointeur avec la syntaxe `*ptr = valeur`.
+Exemple : 
+```
+<ent> a = 12;
+<*ent> b = &a;
+<ent> c = *b; // c = 12
+*b = 13; // Donc a = 13 (mais c = 12)
+```
+
+On peut faire une conversion de type (ou un _cast_) avec la syntaxe `<type>(valeur)` ou `<type> valeur`.
+Elle permet de transformer un objet de type `a` en un objet de type `b` sans en modifier la valeur aux yeux du processeur. Attention toutes fois, la conversion marche pour des objets plus petits ou égaux à 8 octets.
+Exemple : 
+```
+<ent> a = 1;
+<bool> b = <bool>a; // Ou <bool>(a)
+// b vaut donc 'Vrai'.
+```
+
+# Fonctions
+Les fonctions sont définies avec la syntaxe suivant : 
+```
+fonction <type1> nom (<type2> arg, ...) fait
+    ...
+fin
+```
+Avec `type1` le type de retour de la fonction et les type des arguments précisés avant leurs noms.
+
+La fonction renvoie une valeur avec le mot-clef `renvoie val;` (une fonction peut renvoyer `rien`, dans ce cas, on ne met rien derrière renvoie).
+Exemple : 
+```
+// une implémentation 'naïve' de !a
+fonction <ent> factoriel (<ent> a) fait
+    <ent> f = 1;
+    pour i dans [0, a] fait 
+        f = f * i;
+    fin
+    renvoie f;
+fin
+```
+
 # Classes
 
 On définit des classes avec la syntaxe suivante : 

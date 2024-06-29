@@ -55,9 +55,10 @@ On définit un caractère avec des guillemets simples, `' '`. La valeur `''` cor
 
 Exemple : `<chr> c = 'a';`
 
-### Chaine de caractère
+### Chaine de caractère & listes
 
 On peut définir une chaine de caractère de type `liste[chr]` avec des doubles guillemets : `"chaine de caractère"`.
 
 Exemple : `<[_]chr> s = "voici une chaine de caractère";`.
 
+On peut accéder à un élément dans une liste avec la syntaxe _entre crochets_ : `liste[index]`, avec `index` de type `ent`.

@@ -141,7 +141,28 @@ Les classes ont un certain nombre de méthodes standards pour la création. Ici 
 - `<*toto> constructeur (<*toto> soit, args...)`
 
     _Permet d'initialiser l'objet. Dans cette méthode, `soit` est initialement nul et doit être donc alloué dans la méthode._
+- `<*toto> constructeur_stack(<*toto> soit, args...)`
 
+    _Permet d'initialiser l'objet. Dans cette méthode, `soit` est déjà alloué sur le stack. Ainsi l'objet ne doit pas être libéré à la fin de son utilisation._
+
+Les méthodes de calcul sont utilisées lorsque l'objet est utilisé avec un opérateur. L'objet doit être à gauche de l'opérateur.
+- `<*toto> type_t._ou             (<*toto> soit, <autre>x)` --> `||`
+- `<*toto> type_t._et             (<*toto> soit, <autre>x)` --> `&&`
+- `<bool> type_t._plus_petit_eg    (<*toto> soit, <autre>x)` --> `<=`
+- `<bool> type_t._plus_grand_eg    (<*toto> soit, <autre>x)` --> `>=`
+- `<bool> type_t._pas_eg           (<*toto> soit, <autre>x)` --> `!=`
+- `<bool> type_t._egal             (<*toto> soit, <autre>x)` --> `==`
+- `<bool> type_t._plus_petit       (<*toto> soit, <autre>x)` --> `<`
+- `<bool> type_t._plus_grand       (<*toto> soit, <autre>x)` --> `>`
+- `<*toto> type_t._fois           (<*toto> soit, <autre>x)` --> `*`
+- `<*toto> type_t._div            (<*toto> soit, <autre>x)` --> `/`
+- `<*toto> type_t._plus           (<*toto> soit, <autre>x)` --> `+`
+- `<*toto> type_t._moins          (<*toto> soit, <autre>x)` --> `-`
+- `<*toto> type_t._modulo         (<*toto> soit, <autre>x)` --> `%`
+- `<*toto> type_t._negatif (<*toto> soit)` --> `-x`
+- `<*toto> type_t._shift_droit(<*toto> soit, <autre>x)` --> `>>`
+- `<*toto> type_t._shift_gauche(<*toto> soit, <autre>x)` --> `<<`
+- `<*toto> type_t._puissance (<*toto> soit, <ent> exp)` --> `^`
 
 ## Spécification de type
 

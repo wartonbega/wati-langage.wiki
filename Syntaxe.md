@@ -25,7 +25,7 @@ Les classes seront abordées plus tard.
 On peut récupérer la taille d'un type avec la fonction `!taillede(<type>)` ou `!taillede("<type>")` qui renvoie un entier.
 
 On peut connaître le type d'une valeur avec la fonction `!typede(val)`, qui renvoie une chaine de caractère `<[_]chr>`.
-
+***
 # Variables
 
 La syntaxe pour définir une variable est optionnellement une des suivantes : 
@@ -97,7 +97,7 @@ Exemple :
 <bool> b = <bool>a; // Ou <bool>(a)
 // b vaut donc 'Vrai'.
 ```
-
+***
 # Fonctions
 Les fonctions sont définies avec la syntaxe suivant : 
 ```
@@ -119,7 +119,7 @@ fonction <ent> factoriel (<ent> a) fait
     renvoie f;
 fin
 ```
-
+***
 # Classes
 
 On définit des classes avec la syntaxe suivante : 
